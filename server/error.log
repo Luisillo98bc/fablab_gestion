@@ -1,0 +1,7 @@
+src/controllers/notification.controller.ts(8,44): error TS2339: Property 'notification' does not exist on type 'PrismaClient<PrismaClientOptions, never, DefaultArgs>'.
+src/controllers/notification.controller.ts(26,22): error TS2339: Property 'notification' does not exist on type 'PrismaClient<PrismaClientOptions, never, DefaultArgs>'.
+src/controllers/notification.controller.ts(43,22): error TS2339: Property 'notification' does not exist on type 'PrismaClient<PrismaClientOptions, never, DefaultArgs>'.
+src/controllers/notification.controller.ts(56,22): error TS2339: Property 'notification' does not exist on type 'PrismaClient<PrismaClientOptions, never, DefaultArgs>'.
+src/controllers/reservation.controller.ts(200,19): error TS2552: Cannot find name 'createNotification'. Did you mean 'Notification'?
+src/controllers/resource.controller.ts(100,17): error TS2353: Object literal may only specify known properties, and 'minStock' does not exist in type 'Without<ResourceUpdateInput, ResourceUncheckedUpdateInput> & ResourceUncheckedUpdateInput'.
+src/index.ts(42,31): error TS2552: Cannot find name 'notificationRoutes'. Did you mean 'Notification'?

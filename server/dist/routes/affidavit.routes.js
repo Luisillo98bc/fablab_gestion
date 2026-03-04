@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const affidavit_controller_1 = require("../controllers/affidavit.controller");
+const auth_middleware_1 = require("../middlewares/auth.middleware");
+const router = (0, express_1.Router)();
+router.use(auth_middleware_1.authenticateToken);
+router.get('/:reservationId', affidavit_controller_1.getAffidavitByReservation);
+router.post('/', affidavit_controller_1.createAffidavit);
+exports.default = router;

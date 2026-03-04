@@ -1,0 +1,15 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const reservation_controller_1 = require("../controllers/reservation.controller");
+const auth_middleware_1 = require("../middlewares/auth.middleware");
+const router = (0, express_1.Router)();
+router.use(auth_middleware_1.authenticateToken);
+router.post('/', reservation_controller_1.createReservation);
+router.get('/me', reservation_controller_1.getMyReservations);
+router.get('/', (0, auth_middleware_1.authorizeRole)(['ADMIN', 'TECHNICIAN']), reservation_controller_1.getAllReservations);
+router.patch('/:id/status', (0, auth_middleware_1.authorizeRole)(['ADMIN', 'TECHNICIAN']), reservation_controller_1.updateReservationStatus);
+router.post('/:id/checkin', (0, auth_middleware_1.authorizeRole)(['ADMIN', 'TECHNICIAN']), reservation_controller_1.checkInReservation);
+router.put('/:id/resources', (0, auth_middleware_1.authorizeRole)(['ADMIN', 'TECHNICIAN']), reservation_controller_1.updateReservationResources);
+router.get('/:id', (0, auth_middleware_1.authorizeRole)(['ADMIN', 'TECHNICIAN', 'STUDENT']), reservation_controller_1.getReservationById);
+exports.default = router;
